@@ -1,0 +1,1039 @@
+{
+ "boards": [
+  {
+   "fqbn": "arduino:avr:uno",
+   "name": "Arduino Uno",
+   "mcu": "atmega328p",
+   "programmer": "arduino",
+   "clockMHz": 16,
+   "flashKB": 32,
+   "ramBytes": 2048,
+   "voltage": 5,
+   "interfaces": [
+    "UART",
+    "SPI",
+    "I2C",
+    "ADC",
+    "PWM",
+    "INT"
+   ],
+   "pins": [
+    {
+     "name": "D0",
+     "number": 0,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "RX"
+    },
+    {
+     "name": "D1",
+     "number": 1,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "TX"
+    },
+    {
+     "name": "D2",
+     "number": 2,
+     "caps": [
+      "DIGITAL",
+      "INT"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D3",
+     "number": 3,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "INT"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D4",
+     "number": 4,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D5",
+     "number": 5,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D6",
+     "number": 6,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D7",
+     "number": 7,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D8",
+     "number": 8,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D9",
+     "number": 9,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D10",
+     "number": 10,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "SPI"
+     ],
+     "notes": "SS"
+    },
+    {
+     "name": "D11",
+     "number": 11,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "SPI"
+     ],
+     "notes": "MOSI"
+    },
+    {
+     "name": "D12",
+     "number": 12,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "MISO"
+    },
+    {
+     "name": "D13",
+     "number": 13,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "SCK, LED on board"
+    },
+    {
+     "name": "A0",
+     "number": 14,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A1",
+     "number": 15,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A2",
+     "number": 16,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A3",
+     "number": 17,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A4",
+     "number": 18,
+     "caps": [
+      "ADC",
+      "DIGITAL",
+      "I2C"
+     ],
+     "notes": "SDA"
+    },
+    {
+     "name": "A5",
+     "number": 19,
+     "caps": [
+      "ADC",
+      "DIGITAL",
+      "I2C"
+     ],
+     "notes": "SCL"
+    }
+   ]
+  },
+  {
+   "fqbn": "arduino:avr:nano",
+   "name": "Arduino Nano",
+   "mcu": "atmega328p",
+   "programmer": "arduino",
+   "clockMHz": 16,
+   "flashKB": 32,
+   "ramBytes": 2048,
+   "voltage": 5,
+   "interfaces": [
+    "UART",
+    "SPI",
+    "I2C",
+    "ADC",
+    "PWM",
+    "INT"
+   ],
+   "pins": [
+    {
+     "name": "D0",
+     "number": 0,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "RX"
+    },
+    {
+     "name": "D1",
+     "number": 1,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "TX"
+    },
+    {
+     "name": "D2",
+     "number": 2,
+     "caps": [
+      "DIGITAL",
+      "INT"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D3",
+     "number": 3,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "INT"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D4",
+     "number": 4,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D5",
+     "number": 5,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D6",
+     "number": 6,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D7",
+     "number": 7,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D8",
+     "number": 8,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D9",
+     "number": 9,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D10",
+     "number": 10,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "SPI"
+     ],
+     "notes": "SS"
+    },
+    {
+     "name": "D11",
+     "number": 11,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "SPI"
+     ],
+     "notes": "MOSI"
+    },
+    {
+     "name": "D12",
+     "number": 12,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "MISO"
+    },
+    {
+     "name": "D13",
+     "number": 13,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "SCK, LED on board"
+    },
+    {
+     "name": "A0",
+     "number": 14,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A1",
+     "number": 15,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A2",
+     "number": 16,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A3",
+     "number": 17,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A4",
+     "number": 18,
+     "caps": [
+      "ADC",
+      "DIGITAL",
+      "I2C"
+     ],
+     "notes": "SDA"
+    },
+    {
+     "name": "A5",
+     "number": 19,
+     "caps": [
+      "ADC",
+      "DIGITAL",
+      "I2C"
+     ],
+     "notes": "SCL"
+    }
+   ]
+  },
+  {
+   "fqbn": "arduino:avr:mega",
+   "name": "Arduino Mega 2560",
+   "mcu": "atmega2560",
+   "programmer": "wiring",
+   "clockMHz": 16,
+   "flashKB": 256,
+   "ramBytes": 8192,
+   "voltage": 5,
+   "interfaces": [
+    "UART",
+    "SPI",
+    "I2C",
+    "ADC",
+    "PWM",
+    "INT"
+   ],
+   "pins": [
+    {
+     "name": "D0",
+     "number": 0,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "RX0"
+    },
+    {
+     "name": "D1",
+     "number": 1,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "TX0"
+    },
+    {
+     "name": "D2",
+     "number": 2,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "INT"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D3",
+     "number": 3,
+     "caps": [
+      "DIGITAL",
+      "PWM",
+      "INT"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D4",
+     "number": 4,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D5",
+     "number": 5,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D6",
+     "number": 6,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D7",
+     "number": 7,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D8",
+     "number": 8,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D9",
+     "number": 9,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D10",
+     "number": 10,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D11",
+     "number": 11,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D12",
+     "number": 12,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D13",
+     "number": 13,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D14",
+     "number": 14,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "TX3"
+    },
+    {
+     "name": "D15",
+     "number": 15,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "RX3"
+    },
+    {
+     "name": "D16",
+     "number": 16,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "TX2"
+    },
+    {
+     "name": "D17",
+     "number": 17,
+     "caps": [
+      "DIGITAL",
+      "UART"
+     ],
+     "notes": "RX2"
+    },
+    {
+     "name": "D18",
+     "number": 18,
+     "caps": [
+      "DIGITAL",
+      "INT",
+      "UART"
+     ],
+     "notes": "TX1"
+    },
+    {
+     "name": "D19",
+     "number": 19,
+     "caps": [
+      "DIGITAL",
+      "INT",
+      "UART"
+     ],
+     "notes": "RX1"
+    },
+    {
+     "name": "D20",
+     "number": 20,
+     "caps": [
+      "DIGITAL",
+      "INT",
+      "I2C"
+     ],
+     "notes": "SDA"
+    },
+    {
+     "name": "D21",
+     "number": 21,
+     "caps": [
+      "DIGITAL",
+      "INT",
+      "I2C"
+     ],
+     "notes": "SCL"
+    },
+    {
+     "name": "D22",
+     "number": 22,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D23",
+     "number": 23,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D24",
+     "number": 24,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D25",
+     "number": 25,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D26",
+     "number": 26,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D27",
+     "number": 27,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D28",
+     "number": 28,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D29",
+     "number": 29,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D30",
+     "number": 30,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D31",
+     "number": 31,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D32",
+     "number": 32,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D33",
+     "number": 33,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D34",
+     "number": 34,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D35",
+     "number": 35,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D36",
+     "number": 36,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D37",
+     "number": 37,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D38",
+     "number": 38,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D39",
+     "number": 39,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D40",
+     "number": 40,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D41",
+     "number": 41,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D42",
+     "number": 42,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D43",
+     "number": 43,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D44",
+     "number": 44,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D45",
+     "number": 45,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D46",
+     "number": 46,
+     "caps": [
+      "DIGITAL",
+      "PWM"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D47",
+     "number": 47,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D48",
+     "number": 48,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D49",
+     "number": 49,
+     "caps": [
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "D50",
+     "number": 50,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "MISO"
+    },
+    {
+     "name": "D51",
+     "number": 51,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "MOSI"
+    },
+    {
+     "name": "D52",
+     "number": 52,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "SCK"
+    },
+    {
+     "name": "D53",
+     "number": 53,
+     "caps": [
+      "DIGITAL",
+      "SPI"
+     ],
+     "notes": "SS"
+    },
+    {
+     "name": "A0",
+     "number": 54,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A1",
+     "number": 55,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A2",
+     "number": 56,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A3",
+     "number": 57,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A4",
+     "number": 58,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A5",
+     "number": 59,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A6",
+     "number": 60,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A7",
+     "number": 61,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A8",
+     "number": 62,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A9",
+     "number": 63,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A10",
+     "number": 64,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A11",
+     "number": 65,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A12",
+     "number": 66,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A13",
+     "number": 67,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A14",
+     "number": 68,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    },
+    {
+     "name": "A15",
+     "number": 69,
+     "caps": [
+      "ADC",
+      "DIGITAL"
+     ],
+     "notes": ""
+    }
+   ]
+  }
+ ]
+}

@@ -44,9 +44,40 @@ Run the window without IronC: `java -jar dist/arduino-plugin.jar --standalone`.
 | 14 | Core and library manager, pinned versions, dependency list | Partial. Install, list and pins (`arduino-project.json`) are done. Headers are listed, but not matched to library versions. |
 | 15 | Build profiles and matrix (flash and RAM per profile) | Done. |
 | 16 | Sketch and examples browser | Partial. Creates a new sketch from a template. No examples browser yet. |
-| 17 | Pinout and pin assignment checks | Not built. |
-| 18 | Firmware history and rollback | Done. Keeps the last 20 builds with their board settings. |
-| 19 | Hardware-in-the-loop tests | Done. Flashes the plan, watches every board for pass or fail markers, saves JSON results. |
+| 17 | Pinout and pin assignment checks | Partial. Board pin data for Uno, Nano and Mega (`data/boards.json`) and a checker for pin use against capabilities (`PinCheck`). No pin map UI yet. |
+| 18 | Firmware history and rollback | Done. Keeps the last 20 builds with their board settings. Rollback does not yet check the SHA-256 before reflashing. |
+| 19 | Hardware-in-the-loop tests | Done. Flashes the plan, watches every board for pass or fail markers, saves JSON results. Not tested on hardware. |
+| 20 | Hardware debugger (GDB/MI) | Partial. `GdbMi` client runs breakpoints, run, continue, backtrace and evaluate. Tested against host gdb only. Board debug probes not tested. No UI. |
+| 21 | Board groups | Partial. `BoardGroups` stores named groups of boards. No UI. |
+| 22 | Device topology | Partial. `Topology` stores edges and a circle layout. No UI. |
+| 23 | Over-the-air upload | Partial. Builds the upload command for network ports (`Ota`). Not tested with a board. |
+| 24 | Bootloader manager | Not built. |
+| 25 | EEPROM manager | Partial. Reads and writes Intel HEX, hex dump, edit, export (`Eeprom`). avrdude read and write are not tested. |
+| 26 | Flash memory inspector | Partial. Section listing from `size -A` (`FirmwareTools.inspect`). No UI. |
+| 27 | Memory usage analyzer | Partial. Largest flash and RAM symbols from `nm` (`FirmwareTools.analyze`). No UI. |
+| 28 | Firmware export | Partial. Copies build artifacts to a folder (`FirmwareTools.export`). No UI. |
+| 29 | Firmware verification (readback compare) | Partial. Compares images (`Verify`). Readback with avrdude is not tested. |
+| 30 | Peripheral configuration | Partial. Parses `TYPE name key=value` lines and writes setup code (`Peripherals`). No UI. |
+| 31 | Protocol decoder | Partial. Finds framed packets and checks XOR or SUM8 checksums (`ProtocolDecoder`). Generic layout only. No UI. |
+| 32 | Serial command macros | Partial. `Macros` defines and runs command sequences with delays. No UI. |
+| 33 | Serial triggers | Partial. `Triggers` sends a line or raises a notice when a pattern matches. No UI. |
+| 34 | Device health dashboard | Partial. Parses `HB key=value` lines, flags stale heartbeats and out-of-range values (`Health`). No UI. |
+| 35 | Crash decoder | Partial. Finds addresses and decodes them with addr2line (`CrashDecoder`). Not tested on a real crash dump. |
+| 36 | Firmware comparison | Partial. Symbol size differences between two builds (`FirmwareTools.compareSymbols`). No UI. |
+| 37 | Dependency conflict detection | Partial. Architecture mismatch, duplicate headers and pin mismatches (`Conflicts`). No UI. |
+| 38 | Offline development mode | Partial. Setting stored in `settings.json`. Not yet enforced by the install commands. |
+| 39 | Custom board profiles | Not built. |
+| 40 | Arduino IntelliSense | Partial. Writes `compile_commands.json` from verbose compile output (`CompileDb`). Not checked against an editor. |
+| 41 | Firmware deployment reports | Partial. Deployment records to `deployments.jsonl` with HTML and CSV export (`Deployments`). Not yet written by the flasher. |
+| 42 | Device configuration templates | Partial. Per-device key/value store and a generated C header (`DeviceConfig`). No UI. |
+| 43 | Host-based unit testing | Partial. Compiles and runs host tests with g++ (`HostTests`). Not tested on a sketch yet. |
+| 44 | Hardware simulator integration | Partial. Runs a user command template with `{elf}` and `{hex}` (`Simulator`). Output is not interpreted. |
+| 45 | Custom boards | Not built. |
+| 46 | Board capability comparison | Not built. |
+| 47 | Lock file for builds | Partial. Writes `ironc-lock.json` data for cores and libraries (`Lock`). No command yet. |
+| 48 | Forge hardware assistant | Not built. Needs a host API change in IronC. |
+| 49 | USB connection diagnostics | Partial. Heuristic checks for ports, driver chips, serial numbers and Linux permissions (`Diagnostics`). No UI. |
+| 50 | Deployment presets | Partial. Saves and resolves presets against connected boards (`Presets`). No UI. |
 
 ## What was verified
 

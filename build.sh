@@ -8,6 +8,7 @@ javac -d build/classes $(find src -name '*.java')
 if [ "$1" = "test" ]; then
   javac -cp build/classes -d build/test $(find tests -name '*.java')
   java -cp build/classes:build/test irongate.arduino.UnitTests
+  java -cp build/classes:build/test irongate.arduino.FeatureTests
 fi
 jar --create --file dist/arduino-plugin.jar --main-class irongate.arduino.ArduinoPlugin -C build/classes .
 echo "Built dist/arduino-plugin.jar"
