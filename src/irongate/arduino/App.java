@@ -18,6 +18,8 @@ public final class App {
     public final Flasher flasher;
     public final Libraries libraries;
     private final Rpc rpc;
+    /** Receives every serial line (received and sent). Set by the panel controller. */
+    public volatile java.util.function.Consumer<LogStore.Line> lineListener;
 
     public App(Path pluginDir, Rpc rpc) {
         this.pluginDir = pluginDir;
@@ -31,6 +33,8 @@ public final class App {
         this.hub = new SerialHub(cli, line -> {
             logs.add(line);
             plot.add(Plotter.parse(line));
+            java.util.function.Consumer<LogStore.Line> listener = lineListener;
+            if (listener != null) listener.accept(line);
         });
         this.flasher = new Flasher(cli, watch, hub, devices, history, dataDir.resolve("builds"));
         this.libraries = new Libraries(cli);

@@ -19,10 +19,24 @@ and `getProjectRoot`. It needs the `ui`, `editor` and `project` capabilities, wh
    - Linux / macOS: `./build.sh`
 4. Put this folder in IronC's runtime plugins folder, then approve it the first time IronC asks.
 
-Cores and libraries are installed by the plugin itself (Build tab), into `cli-data/` inside this folder.
+Cores and libraries are installed by the plugin itself (Build panel), into `cli-data/` inside this folder.
 That step needs internet access. Tests: `./build.sh test` (Linux/macOS).
 
-Run the window without IronC: `java -jar dist/arduino-plugin.jar --standalone`.
+## How it appears in IronC
+
+The plugin has no window of its own. It adds five tabs next to Terminal, Output and Problems in IronC's
+terminal area: **Boards & Flash**, **Serial output**, **Build**, **History** and **Tests**. Each tab takes typed
+commands. Type `help` (or `/help` in the Serial output and Build tabs) to list them.
+
+It also adds a run configuration type, **Plugin: Arduino: compile and flash**. Choose it from the Run Configuration
+menu, then:
+
+- **Build** compiles the `.ino` sketch in the open project for the first connected board with a board type set.
+- **Run** flashes the plan from the Boards & Flash tab. With an empty plan it flashes every connected board that has
+  a board type, using the project's sketch.
+
+The plugin asks for `panels` and `builds` capabilities. IronC asks you to approve them once, and again after an update
+changes the manifest.
 
 ## Features
 
@@ -35,11 +49,11 @@ Run the window without IronC: `java -jar dist/arduino-plugin.jar --standalone`.
 | 5 | Flash preview (board, port, firmware, build count) | Done. |
 | 6 | Flash queue: concurrency limit, per-board state, retry only failed boards | Done. |
 | 7 | Bootloader port tracking, asks which board when several match | Done. Waits up to 20 s. Not tested on hardware. |
-| 8 | Multi-port serial monitor, timestamped and labelled | Done as one combined log. There are no per-port tabs. |
+| 8 | Multi-port serial monitor, timestamped and labelled | Done as one combined log in the Serial output tab. There are no per-port tabs. |
 | 9 | Serial console: text or hex, baud, line endings, saved commands per board | Done. Hex and line-ending handling depend on `arduino-cli monitor`; not verified on hardware. |
 | 10 | Reconnect the target monitor after flashing with its old settings | Done. Other monitors keep running. Not tested on hardware. |
 | 11 | Log search and export | Done. |
-| 12 | Serial plotter for numeric values, labelled per board and signal | Done as a basic line chart. Lines like `temp:21.5 hum=40` or `1.2,3.4` are read. |
+| 12 | Serial plotter for numeric values, labelled per board and signal | Not shown yet. IronC's panels are text only. The parser and model still exist (`Plotter`). |
 | 13 | Build and upload; compiler errors open the source file | Done. Opens the file. The line number is not used, because IronC's `openFile` takes only a path. |
 | 14 | Core and library manager, pinned versions, dependency list | Partial. Install, list and pins (`arduino-project.json`) are done. Headers are listed, but not matched to library versions. |
 | 15 | Build profiles and matrix (flash and RAM per profile) | Done. |
@@ -84,7 +98,10 @@ Run the window without IronC: `java -jar dist/arduino-plugin.jar --standalone`.
 - 60 unit and end-to-end tests pass (`./build.sh test`). The end-to-end tests run the real plugin code against a
   fake `arduino-cli` script. They cover build-once, per-board upload, retry of failed boards only, pausing and
   resuming a monitor, hardware-test verdicts and the profile matrix.
-- The window starts under a virtual display, in both standalone mode and IronC mode.
+- The IronC runtime starts this plugin from its manifest, creates the five tabs, registers the build tool, answers a
+  build request with `finishBuild`, and routes typed input to the right tab. This was checked with a recording host
+  against the built jar (not committed, because it needs an IronC checkout). The IronC side compiles, but its tests
+  were not run.
 
 ## What was not verified
 
@@ -96,4 +113,4 @@ Run the window without IronC: `java -jar dist/arduino-plugin.jar --standalone`.
 ## Notes
 
 - The plugin writes only JSON-RPC to stdout. Logs go to stderr, which IronC keeps in `plugin-logs/`.
-- Several boards with the same serial number cannot be told apart. The plugin then asks you which one to use.
+- Several boards with the same serial number cannot be told apart. The plugin uses the first one it finds and says so in the Boards & Flash tab. Give boards nicknames to avoid this.
