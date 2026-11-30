@@ -9,18 +9,15 @@ and `getProjectRoot`. It needs the `ui`, `editor` and `project` capabilities, wh
 
 ## Setup
 
-1. Install a JDK 21 (or any JDK that can run `-jar`, and is on PATH).
-2. Fetch the pinned Arduino CLI (1.2.2), checked against the release checksums:
-   - Windows: `powershell -ExecutionPolicy Bypass -File bundle\fetch-arduino-cli.ps1`
-   - Linux / macOS: `sh bundle/fetch-arduino-cli.sh`
-   It goes to `bundle/bin/`. If it is missing, the plugin uses `arduino-cli` from PATH.
-3. Build the jar:
-   - Windows: `powershell -File build.ps1`
-   - Linux / macOS: `./build.sh`
-4. Put this folder in IronC's runtime plugins folder, then approve it the first time IronC asks.
+1. Install Java 21 (a JRE is enough to run the plugin; the plugin is already built).
+2. Run `java Setup.java` from this folder. It downloads the pinned Arduino CLI (checked against the release
+   checksums) and copies the plugin into IronC's runtime plugins folder. Skip the download with `--skip-cli`.
+   Or copy this folder by hand into IronC's runtime plugins folder, in `data/runtime-plugins/irongate.arduino`.
+3. Start IronC and approve the plugin the first time it asks.
 
 Cores and libraries are installed by the plugin itself (Build panel), into `cli-data/` inside this folder.
-That step needs internet access. Tests: `./build.sh test` (Linux/macOS).
+That step needs internet access. Developers who change the code: `./build.sh` rebuilds `dist/arduino-plugin.jar`,
+and `./build.sh test` runs the tests (Linux/macOS).
 
 ## How it appears in IronC
 

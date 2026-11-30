@@ -4,14 +4,12 @@
 //     java Setup.java
 //
 // It does four things:
-//   1. Checks that Java and the Java compiler are installed.
-//   2. Downloads the Arduino CLI this plugin is tested with.
-//   3. Builds the plugin into dist/arduino-plugin.jar.
-//   4. Copies the plugin into IronC's runtime plugins folder.
+//   1. Checks that the prebuilt plugin (dist/arduino-plugin.jar) is there. No compiling is needed.
+//   2. Downloads the Arduino CLI this plugin is tested with (optional).
+//   3. Copies the plugin into IronC's runtime plugins folder.
 //
 // Options:
 //   --skip-cli        do not download the Arduino CLI
-//   --build-only      build, but do not copy into IronC
 //   --target DIR      copy into DIR instead of IronC's plugin folder
 
 import java.io.IOException;
@@ -31,17 +29,13 @@ public class Setup {
             fail("Run this from the arduino-plugin folder, the one that contains ironc-plugin.json.");
         }
         boolean skipCli = Arrays.asList(args).contains("--skip-cli");
-        boolean buildOnly = Arrays.asList(args).contains("--build-only");
         Path target = argValue(args, "--target") == null ? null : Path.of(argValue(args, "--target"));
 
-        step(1, "Checking Java");
-        if (run(root, "javac", "-version") != 0) {
-            fail("The Java compiler (javac) was not found. Install a JDK 21 and make sure its bin folder is on PATH.");
+        step(1, "Checking the plugin files");
+        if (!Files.isRegularFile(root.resolve("dist/arduino-plugin.jar"))) {
+            fail("dist/arduino-plugin.jar is missing. Download the plugin again from GitHub.");
         }
-        if (run(root, "java", "-version") != 0) {
-            fail("Java was not found. Install a JDK 21 and make sure its bin folder is on PATH.");
-        }
-        say("Java is ready.");
+        say("The plugin is built and ready. No compiling is needed.");
 
         step(2, "Arduino CLI");
         String cliName = WINDOWS ? "arduino-cli.exe" : "arduino-cli";
@@ -60,32 +54,7 @@ public class Setup {
             }
         }
 
-        step(3, "Building the plugin");
-        Path classes = root.resolve("build/classes");
-        deleteTree(classes);
-        Files.createDirectories(classes);
-        Files.createDirectories(root.resolve("dist"));
-        List<String> sources;
-        try (Stream<Path> files = Files.walk(root.resolve("src"))) {
-            sources = files.filter(p -> p.toString().endsWith(".java")).map(Path::toString).toList();
-        }
-        Path sourceList = root.resolve("build/sources.txt");
-        Files.write(sourceList, sources);
-        if (run(root, "javac", "-d", "build/classes", "@build/sources.txt") != 0) {
-            fail("Building failed. Read the errors above.");
-        }
-        if (run(root, "jar", "--create", "--file", "dist/arduino-plugin.jar",
-                "--main-class", "irongate.arduino.ArduinoPlugin", "-C", "build/classes", ".") != 0) {
-            fail("Packing dist/arduino-plugin.jar failed.");
-        }
-        say("Built dist/arduino-plugin.jar");
-
-        if (buildOnly) {
-            done("The plugin is built. Run again without --build-only to copy it into IronC.");
-            return;
-        }
-
-        step(4, "Copying the plugin into IronC");
+        step(3, "Copying the plugin into IronC");
         Path dest = (target != null ? target : ironcPluginsFolder()).resolve("irongate.arduino");
         deleteTree(dest);
         Files.createDirectories(dest.resolve("dist"));
