@@ -7,7 +7,7 @@ $base = "https://github.com/arduino/arduino-cli/releases/download/v$version"
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("arduino-cli-" + [guid]::NewGuid())
 New-Item -ItemType Directory $tmp | Out-Null
 Invoke-WebRequest "$base/$asset" -OutFile "$tmp\$asset"
-Invoke-WebRequest "$base/checksums.txt" -OutFile "$tmp\checksums.txt"
+Invoke-WebRequest "$base/${version}-checksums.txt" -OutFile "$tmp\checksums.txt"
 $line = Get-Content "$tmp\checksums.txt" | Where-Object { $_ -match ([regex]::Escape($asset) + '$') } | Select-Object -First 1
 if (-not $line) { throw "No checksum listed for $asset. Nothing installed." }
 $expected = ($line -split '\s+')[0].ToLower()

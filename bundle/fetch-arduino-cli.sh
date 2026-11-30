@@ -18,7 +18,7 @@ ASSET="arduino-cli_${VERSION}_${PLAT}_${CPU}.tar.gz"
 BASE="https://github.com/arduino/arduino-cli/releases/download/v${VERSION}"
 TMP="$(mktemp -d)"
 curl -fsSL -o "$TMP/$ASSET" "$BASE/$ASSET"
-curl -fsSL -o "$TMP/checksums.txt" "$BASE/checksums.txt"
+curl -fsSL -o "$TMP/checksums.txt" "$BASE/$VERSION-checksums.txt"
 EXPECTED="$(awk -v a="$ASSET" '{f=$2; sub(/^\*/, "", f); if (f == a) print $1}' "$TMP/checksums.txt")"
 if command -v sha256sum >/dev/null 2>&1; then
   ACTUAL="$(sha256sum "$TMP/$ASSET" | cut -d' ' -f1)"

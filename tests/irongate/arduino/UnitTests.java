@@ -139,15 +139,30 @@ public final class UnitTests {
     static void plotterParsing() {
         Instant now = Instant.now();
         List<Plotter.Sample> named = Plotter.parse(new LogStore.Line(now, "Sensor A", "p", "temp:21.5 hum=40", false, false));
-        check("plotter: named signals", named.size() == 2 && named.get(0).series().equals("Sensor A.temp")
-                && named.get(0).value() == 21.5 && named.get(1).series().equals("Sensor A.hum"));
+        check("plotter: named signals", named.size() == 2 && named.get(0).series().equals("Sensor A [p].temp")
+                && named.get(0).value() == 21.5 && named.get(1).series().equals("Sensor A [p].hum"));
         List<Plotter.Sample> csv = Plotter.parse(new LogStore.Line(now, "Display", "p", "1.5, 2.5 3", false, false));
-        check("plotter: numeric columns", csv.size() == 3 && csv.get(2).series().equals("Display.v2"));
+        check("plotter: numeric columns", csv.size() == 3 && csv.get(2).series().equals("Display [p].v2"));
         check("plotter: plain text gives nothing", Plotter.parse(new LogStore.Line(now, "x", "p", "boot ok", false, false)).isEmpty());
         check("plotter: sent lines are ignored", Plotter.parse(new LogStore.Line(now, "x", "p", "temp:1", true, false)).isEmpty());
         Plotter.Model model = new Plotter.Model();
         model.add(named);
-        check("plotter model keeps series", model.snapshot().get("Sensor A.temp").get(0) == 21.5);
+        check("plotter model keeps series", model.snapshot().get("Sensor A [p].temp").get(0) == 21.5);
+        var scientific = Plotter.parse(new LogStore.Line(now, "A", "p", "temp:-2.5e+2, rel=+.5", false, false));
+        check("plotter: scientific notation and signed fractions", scientific.size() == 2
+                && scientific.get(0).value() == -250 && scientific.get(1).value() == .5);
+        check("plotter: excludes non-finite rows",
+                Plotter.parse(new LogStore.Line(now, "A", "p", "1, Infinity", false, false)).isEmpty());
+        for (int i = 0; i < 2005; i++) model.add(List.of(new Plotter.Sample(now.plusMillis(i), "limited", i)));
+        var window = model.samples().get("limited");
+        check("plotter: caps history and keeps timestamps", window.size() == 2000
+                && window.getFirst().time().equals(now.plusMillis(5)) && window.getLast().value() == 2004);
+        for (int i = 0; i < 40; i++) model.add(List.of(new Plotter.Sample(now, "signal" + i, i)));
+        var sameBoardDifferentPort = Plotter.parse(new LogStore.Line(now, "Sensor A", "q", "temp:21.5", false, false));
+        check("plotter: identical board labels on different ports stay separate",
+                !sameBoardDifferentPort.getFirst().series().equals(named.getFirst().series()));
+        check("plotter: caps the number of series", model.samples().size() == 32);
+
     }
 
     static void logFilterAndExport() throws Exception {
@@ -180,6 +195,17 @@ public final class UnitTests {
         History reloaded = new History(dir.resolve("history"), 2);
         check("history reloads from index", reloaded.list().size() == 2 && Files.exists(reloaded.fileOf(reloaded.list().get(0))));
         check("history entry records a checksum", reloaded.list().get(0).sha256().length() == 64);
+        History.Entry recent = reloaded.list().getFirst();
+        Path saved = reloaded.verifiedFileOf(recent);
+        check("rollback accepts matching firmware", saved.equals(reloaded.fileOf(recent).toRealPath()));
+        Files.writeString(saved, "tampered");
+        try {
+            reloaded.verifiedFileOf(recent);
+            check("rollback refuses changed firmware", false);
+        } catch (java.io.IOException expected) {
+            check("rollback refuses changed firmware", true);
+        }
+
     }
 
     static void profilesRoundTrip() throws Exception {
@@ -268,7 +294,7 @@ public final class UnitTests {
         app.hub.open("/dev/ttyACM0", "Sensor A", 115200);
         Thread.sleep(1500);
         check("e2e: monitor output reaches the log", app.logs.all().stream().anyMatch(l -> l.text().equals("temp:21.5 hum:40")));
-        check("e2e: monitor output feeds the plotter", app.plot.snapshot().containsKey("Sensor A.temp"));
+        check("e2e: monitor output feeds the plotter", app.plot.snapshot().containsKey("Sensor A [/dev/ttyACM0].temp"));
         SerialHub.Settings paused = app.hub.pause("/dev/ttyACM0");
         check("e2e: pausing returns the monitor settings", paused != null && paused.baud() == 115200);
         check("e2e: pausing stops only that monitor", app.hub.sessions().isEmpty());

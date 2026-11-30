@@ -10,5 +10,5 @@ if ($args[0] -eq "test") {
     javac -cp build\classes -d build\test $tests
     java -cp "build\classes;build\test" irongate.arduino.UnitTests
 }
-jar --create --file dist\arduino-plugin.jar --main-class irongate.arduino.ArduinoPlugin -C build\classes .
+jar --create --file dist\arduino-plugin.jar --main-class irongate.arduino.ArduinoPlugin -C build\classes . ironc-plugin.json data/boards.json bundle/arduino-cli.version bundle/fetch-arduino-cli.sh bundle/fetch-arduino-cli.ps1
 Write-Host "Built dist\arduino-plugin.jar"

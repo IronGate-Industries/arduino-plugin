@@ -3,34 +3,40 @@
 An IronC runtime plugin for Arduino boards. It bundles the Arduino CLI setup and provides a board
 manager, flashing, serial monitors, a plotter, build profiles, firmware history and hardware tests.
 
-It runs as a separate Java process. IronC starts it from this folder with `java -jar dist/arduino-plugin.jar`,
+It runs as a separate Java process. IronC starts it from this folder with `java -jar dist/arduino-plugin.jar --runtime`,
 and talks to IronC over JSON-RPC on stdin and stdout. It asks IronC for `openFile` (for compiler errors), `showMessage`,
 and `getProjectRoot`. It needs the `ui`, `editor` and `project` capabilities, which the manifest declares.
 
 ## Setup
 
-1. Install Java 21 (a JRE is enough to run the plugin; the plugin is already built).
-2. Run `java Setup.java` from this folder. It downloads the pinned Arduino CLI (checked against the release
-   checksums) and copies the plugin into IronC's runtime plugins folder. Skip the download with `--skip-cli`.
-   Or copy this folder by hand into IronC's runtime plugins folder, in `data/runtime-plugins/irongate.arduino`.
-3. Start IronC and approve the plugin the first time it asks.
+1. Download [`arduino-plugin.jar`](dist/arduino-plugin.jar) and install Java 21.
+2. Run `java -jar arduino-plugin.jar`. The JAR installs itself and its embedded
+   manifest and board data, then uses an existing bundled Arduino CLI or downloads
+   the pinned CLI and verifies its checksum. Use `--skip-cli` if Arduino CLI
+   is already on PATH, or `--target DIR` for a custom runtime plugin folder.
+3. Restart an IronC build that supports the `panels` and `builds` capabilities
+   and approve the plugin. Open the Build tab to install the core for your board
+   (for example, `/core install arduino:avr` for an Uno).
 
-Cores and libraries are installed by the plugin itself (Build panel), into `cli-data/` inside this folder.
-That step needs internet access. Developers who change the code: `./build.sh` rebuilds `dist/arduino-plugin.jar`,
-and `./build.sh test` runs the tests (Linux/macOS).
+Developers can rebuild with `./build.sh` or `./build.ps1`.
 
 ## How it appears in IronC
 
-The plugin has no window of its own. It adds five tabs next to Terminal, Output and Problems in IronC's
-terminal area: **Boards & Flash**, **Serial output**, **Build**, **History** and **Tests**. Each tab takes typed
+The plugin adds five tabs next to Terminal, Output and Problems in IronC's
+terminal area: **Boards & Flash**, **Serial output**, **Build**, **History** and **Tests**.
+Type `/plot` in **Serial output** to open the live chart for every active serial monitor.
+Lines such as `temp:23.5 hum=40` use named signals. Numeric rows such as `1.2,3.4`
+use column names. The chart shows elapsed time and keeps the latest 2,000 samples
+per signal for up to 32 signals. Use the signal checkboxes to filter the chart.
+Pause freezes the display while serial input continues. Clear resets the plot history.
+Each tab takes typed
 commands. Type `help` (or `/help` in the Serial output and Build tabs) to list them.
 
 It also adds a run configuration type, **Plugin: Arduino: compile and flash**. Choose it from the Run Configuration
 menu, then:
 
 - **Build** compiles the `.ino` sketch in the open project for the first connected board with a board type set.
-- **Run** flashes the plan from the Boards & Flash tab. With an empty plan it flashes every connected board that has
-  a board type, using the project's sketch.
+- **Run** flashes the explicit plan from the Boards & Flash tab. Add the intended boards and firmware to the plan first.
 
 The plugin asks for `panels` and `builds` capabilities. IronC asks you to approve them once, and again after an update
 changes the manifest.
@@ -50,13 +56,13 @@ changes the manifest.
 | 9 | Serial console: text or hex, baud, line endings, saved commands per board | Done. Hex and line-ending handling depend on `arduino-cli monitor`; not verified on hardware. |
 | 10 | Reconnect the target monitor after flashing with its old settings | Done. Other monitors keep running. Not tested on hardware. |
 | 11 | Log search and export | Done. |
-| 12 | Serial plotter for numeric values, labelled per board and signal | Not shown yet. IronC's panels are text only. The parser and model still exist (`Plotter`). |
+| 12 | Serial plotter for numeric values, labelled per board and signal | Available in a separate window via `/plot`. |
 | 13 | Build and upload; compiler errors open the source file | Done. Opens the file. The line number is not used, because IronC's `openFile` takes only a path. |
 | 14 | Core and library manager, pinned versions, dependency list | Partial. Install, list and pins (`arduino-project.json`) are done. Headers are listed, but not matched to library versions. |
 | 15 | Build profiles and matrix (flash and RAM per profile) | Done. |
 | 16 | Sketch and examples browser | Partial. Creates a new sketch from a template. No examples browser yet. |
 | 17 | Pinout and pin assignment checks | Partial. Board pin data for Uno, Nano and Mega (`data/boards.json`) and a checker for pin use against capabilities (`PinCheck`). No pin map UI yet. |
-| 18 | Firmware history and rollback | Done. Keeps the last 20 builds with their board settings. Rollback does not yet check the SHA-256 before reflashing. |
+| 18 | Firmware history and rollback | Done. Keeps the last 20 builds with their board settings. Rollback checks the saved SHA-256 before reflashing. |
 | 19 | Hardware-in-the-loop tests | Done. Flashes the plan, watches every board for pass or fail markers, saves JSON results. Not tested on hardware. |
 | 20 | Hardware debugger (GDB/MI) | Partial. `GdbMi` client runs breakpoints, run, continue, backtrace and evaluate. Tested against host gdb only. Board debug probes not tested. No UI. |
 | 21 | Board groups | Partial. `BoardGroups` stores named groups of boards. No UI. |
@@ -92,18 +98,14 @@ changes the manifest.
 
 ## What was verified
 
-- 60 unit and end-to-end tests pass (`./build.sh test`). The end-to-end tests run the real plugin code against a
+- 88 unit, feature, and end-to-end checks passed in the Linux workspace (`./build.sh test` runs the suites). The end-to-end tests run the real plugin code against a
   fake `arduino-cli` script. They cover build-once, per-board upload, retry of failed boards only, pausing and
   resuming a monitor, hardware-test verdicts and the profile matrix.
-- The IronC runtime starts this plugin from its manifest, creates the five tabs, registers the build tool, answers a
-  build request with `finishBuild`, and routes typed input to the right tab. This was checked with a recording host
-  against the built jar (not committed, because it needs an IronC checkout). The IronC side compiles, but its tests
-  were not run.
+- A local IronC Linux runtime candidate loaded the built JAR, registered its five panels and build tool, and opened the Serial Plotter after receiving simulated monitor data.
 
 ## What was not verified
 
-- The real `arduino-cli` output. The `board list --format json` shape was not confirmed from docs. The parser accepts
-  `detected_ports` (with a nested `port`) and the flat `ports` shape. Check the first run against your CLI.
+- A real connected board’s discovery payload. Arduino CLI 1.2.2 compiled an Uno sketch with the AVR core and returned an empty `detected_ports` list in the workspace.
 - Any physical board, serial monitor behaviour, reset and reconnect timing, or hex and line-ending sending.
 - Windows and macOS. The fetch script uses the `arduino-cli_<version>_<OS>_<arch>` asset names; check them if the download fails.
 

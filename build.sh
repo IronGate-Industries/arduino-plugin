@@ -10,5 +10,5 @@ if [ "$1" = "test" ]; then
   java -cp build/classes:build/test irongate.arduino.UnitTests
   java -cp build/classes:build/test irongate.arduino.FeatureTests
 fi
-jar --create --file dist/arduino-plugin.jar --main-class irongate.arduino.ArduinoPlugin -C build/classes .
+jar --create --file dist/arduino-plugin.jar --main-class irongate.arduino.ArduinoPlugin -C build/classes . ironc-plugin.json data/boards.json bundle/arduino-cli.version bundle/fetch-arduino-cli.sh bundle/fetch-arduino-cli.ps1
 echo "Built dist/arduino-plugin.jar"

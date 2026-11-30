@@ -63,7 +63,9 @@ public final class Cli {
         String cfg = "directories:\n"
                 + "  data: " + yamlString(dataDir.toAbsolutePath()) + "\n"
                 + "  downloads: " + yamlString(staging.toAbsolutePath()) + "\n"
-                + "  user: " + yamlString(sketches.toAbsolutePath()) + "\n";
+                + "  user: " + yamlString(sketches.toAbsolutePath()) + "\n"
+                + "build_cache:\n"
+                + "  path: " + yamlString(dataDir.resolve("cache").toAbsolutePath()) + "\n";
         FileIo.write(configFile, cfg);
     }
 

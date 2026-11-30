@@ -31,7 +31,7 @@ public final class History {
         byte[] bytes = Files.readAllBytes(firmware);
         String sha = FileIo.sha256Hex(bytes);
         long now = System.currentTimeMillis();
-        String id = now + "-" + sha.substring(0, 8);
+        String id = now + "-" + java.util.UUID.randomUUID();
         String name = firmware.getFileName().toString();
         Path target = dir.resolve(id).resolve(name);
         Files.createDirectories(target.getParent());
@@ -52,6 +52,15 @@ public final class History {
 
     public Path fileOf(Entry e) {
         return dir.resolve(e.file());
+    }
+
+    Path verifiedFileOf(Entry entry) throws IOException {
+        Path path = fileOf(entry).toRealPath();
+        if (!path.startsWith(dir.toRealPath()) || !Files.isRegularFile(path)
+                || !FileIo.sha256Hex(Files.readAllBytes(path)).equals(entry.sha256())) {
+            throw new IOException("Saved firmware checksum or location does not match history.");
+        }
+        return path;
     }
 
     public static Instant timeOf(Entry e) {

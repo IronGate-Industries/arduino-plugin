@@ -46,6 +46,7 @@ final class PluginUi {
               /use <port>           choose the port     /ports          list open monitors
               /hex on|off           send input as hex   /find <text>    search the log
               /export <file>        save the log        /clear          clear the log
+              /plot                 open the live Serial Plotter
             """;
     static final String HELP_BUILD = """
             Build commands:
@@ -58,7 +59,7 @@ final class PluginUi {
     static final String HELP_HISTORY = """
             History commands:
               /list                        recent builds
-              /reflash <id> <port>         flash an old build to a board (no hash check yet)
+              /reflash <id> <port>         flash an old build to a board (checks the saved checksum)
             """;
     static final String HELP_TESTS = """
             Tests: /hil flashes the plan and watches each board for PASS or FAIL lines.
@@ -66,8 +67,12 @@ final class PluginUi {
 
     private final App app;
     private final Rpc rpc;
+    private final SerialPlotWindow plotter;
     private final ExecutorService work = Executors.newCachedThreadPool(r -> daemon(r, "arduino-work"));
-    private final ExecutorService serialOut = Executors.newSingleThreadExecutor(r -> daemon(r, "arduino-serial-out"));
+    private final ExecutorService serialOut = new java.util.concurrent.ThreadPoolExecutor(
+            1, 1, 0, java.util.concurrent.TimeUnit.MILLISECONDS,
+            new java.util.concurrent.ArrayBlockingQueue<>(512), r -> daemon(r, "arduino-serial-out"),
+            new java.util.concurrent.ThreadPoolExecutor.DiscardOldestPolicy());
     private final List<Flash.Assignment> plan = Collections.synchronizedList(new ArrayList<>());
     private List<Flash.Result> lastResults = List.of();
     private String selectedPort;
@@ -76,6 +81,7 @@ final class PluginUi {
     PluginUi(App app, Rpc rpc) {
         this.app = app;
         this.rpc = rpc;
+        this.plotter = new SerialPlotWindow(app.plot);
     }
 
     private static Thread daemon(Runnable r, String name) {
@@ -98,6 +104,14 @@ final class PluginUi {
         write(BUILD, HELP_BUILD);
         write(HISTORY, HELP_HISTORY);
         write(TESTS, HELP_TESTS);
+    }
+
+    void close() {
+        app.lineListener = null;
+        app.hub.closeAll();
+        plotter.close();
+        work.shutdownNow();
+        serialOut.shutdownNow();
     }
 
     /** Requests from IronC: panelInput (typed lines) and buildRequested (an IronC run configuration). */
@@ -257,6 +271,7 @@ final class PluginUi {
         String[] p = line.substring(1).strip().split("\\s+", 3);
         switch (p[0].toLowerCase()) {
             case "help" -> write(SERIAL, HELP_SERIAL);
+            case "plot" -> plotter.show();
             case "open" -> {
                 need(p, 2, "/open <port> [baud]");
                 Boards.Port port = port(p[1]);
@@ -397,7 +412,7 @@ final class PluginUi {
                         .orElseThrow(() -> new IllegalArgumentException("No build with id " + p[1]));
                 Boards.Port port = port(p[2]);
                 Flash.Assignment a = new Flash.Assignment(port.deviceKey(), app.devices.nameFor(port), p[2],
-                        entry.fqbn(), Flash.Source.PREBUILT, app.history.fileOf(entry));
+                        entry.fqbn(), Flash.Source.PREBUILT, app.history.verifiedFileOf(entry));
                 flashPlan(List.of(a), false);
             }
             default -> write(HISTORY, "Unknown command. Type /help.\n");
@@ -434,17 +449,17 @@ final class PluginUi {
         String message;
         try {
             Path root = Path.of(text(params, "projectRoot"));
-            Path sketch = findSketch(root);
-            if (sketch == null) throw new IllegalStateException("No .ino sketch in " + root);
             if ("build".equals(action)) {
+                Path sketch = findSketch(root);
+                if (sketch == null) throw new IllegalStateException("No .ino sketch in " + root);
                 Boards.Port port = firstKnownPort();
                 String fqbn = port == null ? null : fqbnOf(port);
                 if (fqbn == null) throw new IllegalStateException("Connect a board and set its board type on the Boards & Flash tab.");
                 ok = compile(sketch, fqbn);
                 message = ok ? "Compiled for " + fqbn : "Compile failed. See the Build tab.";
-            } else {
-                List<Flash.Assignment> targets = plan.isEmpty() ? connectedAssignments(sketch) : snapshot();
-                if (targets.isEmpty()) throw new IllegalStateException("No connected board has a board type. Set one on the Boards & Flash tab.");
+            } else if ("run".equals(action)) {
+                List<Flash.Assignment> targets = snapshot();
+                if (targets.isEmpty()) throw new IllegalStateException("Add boards and firmware in Boards & Flash before running.");
                 Flash.validate(targets);
                 List<Flash.Result> results = app.flasher.flash(targets, 2, false, progress(BOARDS), chooser());
                 lastResults = results;
@@ -452,6 +467,8 @@ final class PluginUi {
                 ok = failed == 0;
                 message = (results.size() - failed) + " of " + results.size() + " board(s) flashed"
                         + (ok ? "" : ", " + failed + " failed. See the Boards & Flash tab.");
+            } else {
+                throw new IllegalArgumentException("Unsupported Arduino build action.");
             }
         } catch (Exception e) {
             ok = false;
@@ -476,17 +493,6 @@ final class PluginUi {
             if (fqbnOf(port) != null) return port;
         }
         return null;
-    }
-
-    private List<Flash.Assignment> connectedAssignments(Path sketch) throws IOException {
-        List<Flash.Assignment> out = new ArrayList<>();
-        for (Boards.Port port : app.watch.list()) {
-            String fqbn = fqbnOf(port);
-            if (fqbn == null) continue;
-            out.add(new Flash.Assignment(port.deviceKey(), app.devices.nameFor(port), port.address(), fqbn,
-                    Flash.Source.SKETCH, sketch));
-        }
-        return out;
     }
 
     // ---- Helpers ----
