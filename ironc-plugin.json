@@ -1,0 +1,8 @@
+{
+  "id": "irongate.arduino",
+  "version": "0.1.0",
+  "name": "Arduino",
+  "language": "java",
+  "command": ["java", "-jar", "dist/arduino-plugin.jar"],
+  "capabilities": ["ui", "editor", "project"]
+}

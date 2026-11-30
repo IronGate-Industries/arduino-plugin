@@ -1,0 +1,7 @@
+build/
+dist/
+cli-data/
+bundle/bin/
+bundle/state/
+plugin-logs/
+*.tmp
